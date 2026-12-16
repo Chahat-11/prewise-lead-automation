@@ -1,5 +1,12 @@
 {
   "v1": {
+    "field_accuracy": {
+      "need": 0.542,
+      "budget": 1.0,
+      "timeline": 0.708,
+      "decision_maker": 0.708
+    },
+    "idempotent_hot_replay": false,
     "accuracy": 0.593,
     "confusion_matrix": {
       "Hot": {
@@ -37,7 +44,7 @@
     "duplicates_total": 3,
     "model": "qwen2.5:3b",
     "fallbacks": 0,
-    "latency_ms_mean": 1557.284,
+    "latency_ms_mean": 1500.523,
     "cost_usd_per_lead": 0,
     "errors": [
       {
@@ -98,6 +105,13 @@
     ]
   },
   "v2": {
+    "field_accuracy": {
+      "need": 0.667,
+      "budget": 1.0,
+      "timeline": 0.792,
+      "decision_maker": 1.0
+    },
+    "idempotent_hot_replay": true,
     "accuracy": 0.852,
     "confusion_matrix": {
       "Hot": {
@@ -135,7 +149,7 @@
     "duplicates_total": 3,
     "model": "qwen2.5:3b",
     "fallbacks": 0,
-    "latency_ms_mean": 1794.162,
+    "latency_ms_mean": 1625.522,
     "cost_usd_per_lead": 0,
     "errors": [
       {

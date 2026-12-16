@@ -4,8 +4,8 @@ Run `python3 evaluate.py` with Ollama and Qwen 2.5 3B. Two prompt variants repla
 
 | Prompt | Accuracy | Hot recall | Correct routing | Cross-channel matches | Mean latency |
 |---|---:|---:|---:|---:|---:|
-| v1 | 59.3% | 54.5% | 19/30 | 3/3 | 1.56 s |
-| v2 | 85.2% | 100.0% | 26/30 | 3/3 | 1.79 s |
+| v1 | 59.3% | 54.5% | 19/30 | 3/3 | 1.50 s |
+| v2 | 85.2% | 100.0% | 26/30 | 3/3 | 1.63 s |
 
 See `results.json` for the confusion matrices, class precision and recall, and extraction accuracy for four manually labelled fields. Local model inference incurs no API charge. The measurement excludes hardware and energy.
 
