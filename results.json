@@ -1,0 +1,163 @@
+{
+  "v1": {
+    "accuracy": 0.593,
+    "confusion_matrix": {
+      "Hot": {
+        "Hot": 6,
+        "Warm": 5,
+        "Cold": 0
+      },
+      "Warm": {
+        "Hot": 0,
+        "Warm": 2,
+        "Cold": 6
+      },
+      "Cold": {
+        "Hot": 0,
+        "Warm": 0,
+        "Cold": 8
+      }
+    },
+    "per_class": {
+      "Hot": {
+        "precision": 1.0,
+        "recall": 0.545
+      },
+      "Warm": {
+        "precision": 0.286,
+        "recall": 0.25
+      },
+      "Cold": {
+        "precision": 0.571,
+        "recall": 1.0
+      }
+    },
+    "routing_correct": 19,
+    "duplicates_correct": 3,
+    "duplicates_total": 3,
+    "model": "qwen2.5:3b",
+    "fallbacks": 0,
+    "latency_ms_mean": 1557.284,
+    "cost_usd_per_lead": 0,
+    "errors": [
+      {
+        "case": 0,
+        "expected": "Hot",
+        "actual": "Warm"
+      },
+      {
+        "case": 2,
+        "expected": "Hot",
+        "actual": "Warm"
+      },
+      {
+        "case": 5,
+        "expected": "Warm",
+        "actual": "Cold"
+      },
+      {
+        "case": 7,
+        "expected": "Warm",
+        "actual": "Cold"
+      },
+      {
+        "case": 8,
+        "expected": "Warm",
+        "actual": "Cold"
+      },
+      {
+        "case": 9,
+        "expected": "Warm",
+        "actual": "Cold"
+      },
+      {
+        "case": 15,
+        "expected": "Warm",
+        "actual": "Cold"
+      },
+      {
+        "case": 16,
+        "expected": "Warm",
+        "actual": "Cold"
+      },
+      {
+        "case": 20,
+        "expected": "Hot",
+        "actual": "Warm"
+      },
+      {
+        "case": 27,
+        "expected": "Hot",
+        "actual": "Warm"
+      },
+      {
+        "case": 29,
+        "expected": "Hot",
+        "actual": "Warm"
+      }
+    ]
+  },
+  "v2": {
+    "accuracy": 0.852,
+    "confusion_matrix": {
+      "Hot": {
+        "Hot": 11,
+        "Warm": 0,
+        "Cold": 0
+      },
+      "Warm": {
+        "Hot": 2,
+        "Warm": 6,
+        "Cold": 0
+      },
+      "Cold": {
+        "Hot": 0,
+        "Warm": 2,
+        "Cold": 6
+      }
+    },
+    "per_class": {
+      "Hot": {
+        "precision": 0.846,
+        "recall": 1.0
+      },
+      "Warm": {
+        "precision": 0.75,
+        "recall": 0.75
+      },
+      "Cold": {
+        "precision": 1.0,
+        "recall": 0.75
+      }
+    },
+    "routing_correct": 26,
+    "duplicates_correct": 3,
+    "duplicates_total": 3,
+    "model": "qwen2.5:3b",
+    "fallbacks": 0,
+    "latency_ms_mean": 1794.162,
+    "cost_usd_per_lead": 0,
+    "errors": [
+      {
+        "case": 16,
+        "expected": "Warm",
+        "actual": "Hot"
+      },
+      {
+        "case": 17,
+        "expected": "Warm",
+        "actual": "Hot"
+      },
+      {
+        "case": 18,
+        "expected": "Cold",
+        "actual": "Warm"
+      },
+      {
+        "case": 19,
+        "expected": "Cold",
+        "actual": "Warm"
+      }
+    ]
+  }
+}
