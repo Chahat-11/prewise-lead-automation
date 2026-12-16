@@ -1,4 +1,5 @@
 import hashlib, json, os, re, sqlite3, time
+from calendar_api import CalendarError
 from booking import offer_slots, reserve
 from llm import MODEL, qualify
 from datetime import datetime, timezone
@@ -71,17 +72,24 @@ def process_event(payload, db, variant, use_llm):
         if opted_out and lead['status'] != 'Opted-out':
             transition(lead, 'Opted-out')
         elif lead['owner'] == 'booking' and lead['status'] == 'Follow-up Sent' and 'slot' in payload:
+            db.execute('SAVEPOINT reserve_slot')
             try:
                 confirmation = reserve(db, lead, payload['slot'], payload.get('platform'))
                 lead['history'].append({'at': now(), **confirmation})
                 transition(lead, 'Closed')
-            except (ValueError, sqlite3.IntegrityError) as error:
+                db.execute('RELEASE reserve_slot')
+            except (ValueError, sqlite3.IntegrityError, CalendarError) as error:
+                db.execute('ROLLBACK TO reserve_slot')
+                db.execute('RELEASE reserve_slot')
+                db.execute('INSERT INTO errors(event_id,stage,detail,created_at) VALUES (?,?,?,?)',
+                           (event, 'booking', str(error), now()))
                 lead['owner'] = 'human'
                 lead['history'].append({'at': now(), 'action': 'booking_review', 'reason': type(error).__name__})
                 transition(lead, 'Handed Over')
         lead['history'].append({'at': now(), 'input': mask(message), 'source': source})
+        lead['updated_at'] = now()
         db.execute('UPDATE leads SET status=?, owner=?, history=?, updated_at=? WHERE id=?',
-                   (lead['status'], lead['owner'], json.dumps(lead['history']), now(), lead['id']))
+                   (lead['status'], lead['owner'], json.dumps(lead['history']), lead['updated_at'], lead['id']))
         db.execute('INSERT INTO events VALUES (?,?)',(event,row['id']))
         db.commit()
         return lead
@@ -108,7 +116,7 @@ def process_event(payload, db, variant, use_llm):
             transition(lead,'Scored')
             if model_failed or not contact or lead['confidence']<.65: lead['owner']='human'; transition(lead,'Handed Over')
             elif lead['score']=='Hot':
-                lead['owner']='booking'; transition(lead,'Follow-up Sent'); lead['history'].append({'at':now(),'action':'booking_question','slots':offer_slots(), 'text':'Choose slot 1 or 2 and select Teams or Google Meet.'})
+                lead['owner']='booking'; transition(lead,'Follow-up Sent'); lead['history'].append({'at':now(),'action':'booking_question','slots':offer_slots(), 'text': 'Choose slot 1 or 2 for Google Meet.' if os.getenv('LEAD_CALENDAR_BACKEND') == 'google' else 'Choose slot 1 or 2 and select Teams or Google Meet.'})
             elif lead['score']=='Warm':
                 transition(lead,'Follow-up Sent'); lead['history'].append({'at':now(),'action':'follow_up','text':'Thanks for your interest. Could you share your budget and target timeline?'})
             else: transition(lead,'Closed')

@@ -53,3 +53,13 @@ The demo video covers Hot booking, Warm clarification, Cold parking and an adver
 AI coding assistance was used to write the workflow, synthetic dataset, evaluation, documentation, and demo generator.
 
 See the [product brief](PRD.md) for users, pilot metrics and the human handover. The [narrated demo](demo.mp4) runs for about three minutes.
+
+## Live Google Calendar booking
+
+Enable Google Calendar API in your OAuth project. Obtain an OAuth access token for the calendar owner with the `https://www.googleapis.com/auth/calendar.events` scope. Supply the short-lived token at runtime as `GOOGLE_CALENDAR_ACCESS_TOKEN`, set `LEAD_CALENDAR_BACKEND=google`, and optionally set `GOOGLE_CALENDAR_ID` (defaults to `primary`). Use the same configuration for intake and reply. Refresh the token outside the app when it expires.
+
+A Google Meet slot selection creates a private 30-minute calendar event. Google provisions the conference, and the booking stores its event ID and adds the returned Meet link to the confirmation. The CRM confirmation is logged for delivery by the channel adapter. The calendar request includes no guests. The same booking uses the same Calendar event ID on retry. If conference creation remains incomplete, the booking goes to human review with the event reference when available. Reconcile that event before rebooking.
+
+Run `python3 -m unittest test_calendar` for the full app replay with an HTTP test double, including asynchronous conference creation and duplicate replay. A separate live Calendar connector smoke test confirmed Google created a real event and Meet link. The standalone app's OAuth call requires a separately provisioned access token and was tested with the HTTP double.
+
+[Google Calendar event creation and Meet conferencing](https://developers.google.com/workspace/calendar/api/guides/create-events)
